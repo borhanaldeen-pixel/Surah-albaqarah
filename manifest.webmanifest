@@ -1,0 +1,20 @@
+{
+  "name": "وِرد البقرة – رحلة يومية مع القرآن",
+  "short_name": "وِرد البقرة",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f5ef",
+  "theme_color": "#123d32",
+  "description": "تطبيق قراءة سورة البقرة كاملة على عشر صفحات",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

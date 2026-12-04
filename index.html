@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123d32"><meta name="description" content="رحلة يومية ميسّرة لقراءة سورة البقرة كاملة">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css"><title>سورة البقرة | رحلة يومية مع القرآن</title>
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="brand-mark">۞</span><div><b>وِرد البقرة</b><small>رحلة يومية مع القرآن</small></div></div><button id="themeQuick" class="icon-btn" aria-label="تبديل الوضع الليلي">☾</button></header>
+<main id="app">
+<section id="homeView" class="view active">
+  <section class="hero">
+    <div class="ornament">۞</div><p class="eyebrow">وِردك اليومي</p><h1>سورة البقرة</h1><p class="hero-quote">ابدأ بآية، وأكمل بركة</p>
+    <div class="overall"><div class="progress-ring" id="progressRing"><div><strong id="percent">٠٪</strong><small>من السورة</small></div></div>
+    <div class="stats"><div><b id="readCount">٠</b><span>آية مقروءة</span></div><div><b id="donePages">٠ / ١٠</b><span>صفحات مكتملة</span></div></div></div>
+  </section>
+  <section class="continue-card"><div><span class="eyebrow">متابعة الورد</span><h2>واصل من حيث توقفت</h2><p id="lastPosition">ابدأ رحلتك من الآية الأولى</p></div><button id="continueBtn" class="primary">تابع القراءة ←</button></section>
+  <div class="section-heading"><div><span class="eyebrow">خطوات صغيرة وأثر كبير</span><h2>صفحات السورة</h2></div><span class="muted">١٠ صفحات</span></div>
+  <div id="pagesGrid" class="pages-grid"></div>
+  <section class="mini-info"><h3>عن سورة البقرة</h3><p>سورة مدنية، وهي أطول سور القرآن الكريم، وعدد آياتها ٢٨٦ آية. تمتد في المصحف على الجزأين الأول والثاني وبداية الجزء الثالث.</p><button class="text-btn" id="infoBtn">معلومات أكثر</button></section>
+</section>
+<section id="readerView" class="view">
+  <div class="reader-head"><button class="back-btn" id="backHome">‹ الرئيسية</button><div><b id="readerTitle">الصفحة ١ من ١٠</b><small id="readerRange">الآيات ١–٢٩</small></div><button class="icon-btn" id="focusBtn" title="وضع التركيز">⛶</button></div>
+  <div class="reader-tools"><button id="fontDown">أ−</button><span id="fontLabel">٣٠</span><button id="fontUp">أ+</button><button id="spacingBtn">تباعد</button><button id="nightBtn">ليل</button></div>
+  <div id="readerNotice" class="notice"></div>
+  <article id="ayahContainer" class="ayah-container" aria-label="آيات سورة البقرة"></article>
+  <div class="reader-footer"><button id="prevPage" class="secondary">→ السابقة</button><button id="markPage" class="primary">إكمال الصفحة ✓</button><button id="nextPage" class="secondary">التالية ←</button></div>
+</section>
+<section id="statsView" class="view">
+ <div class="section-heading"><div><span class="eyebrow">خطوة بعد خطوة</span><h1>إنجازاتي</h1></div></div>
+ <div class="stats-panel"><div class="stat-tile"><b id="streak">٠</b><span>أيام متتالية</span></div><div class="stat-tile"><b id="todayCount">٠</b><span>آيات اليوم</span></div><div class="stat-tile"><b id="totalCount">٠</b><span>آيات مقروءة</span></div></div>
+ <section class="mini-info"><h3>سجل القراءة</h3><div id="calendar" class="calendar"></div><p class="muted">يُسجل اليوم عند تحديد آية كمقروءة أو إكمال صفحة.</p></section>
+ <section class="mini-info"><h3>هدفك اليومي</h3><label class="setting-row">عدد الآيات <input id="dailyGoal" type="number" min="1" max="286" value="20"></label><button id="saveGoal" class="primary">حفظ الهدف</button></section>
+ <section id="completionCard" class="completion hidden"><div>✧</div><h2>أتممت قراءة سورة البقرة</h2><p>تقبّل الله منك، وجعل القرآن ربيع قلبك.</p><button id="certificateBtn" class="secondary">عرض شهادة الإنجاز</button></section>
+</section>
+<section id="settingsView" class="view">
+ <div class="section-heading"><div><span class="eyebrow">مساحتك الخاصة</span><h1>الإعدادات</h1></div></div>
+ <section class="mini-info"><h3>مظهر القراءة</h3><div class="theme-grid">
+ <button data-theme="ivory">عاجي</button><button data-theme="green">أخضر</button><button data-theme="cream">كريمي</button><button data-theme="blue">أزرق</button><button data-theme="gray">رمادي</button><button data-theme="dark">ليلي</button><button data-theme="paper">ورق قديم</button></div>
+ <label class="setting-row">حجم الخط <input id="fontSetting" type="range" min="24" max="44" value="30"></label>
+ </section>
+ <section class="mini-info"><h3>التذكير اليومي</h3><p>يمكنك ضبط تذكير محلي في وقت تختاره. يتطلب إذن الإشعارات من المتصفح.</p><label class="setting-row">وقت التذكير <input id="reminderTime" type="time" value="20:00"></label><button id="reminderBtn" class="primary">تفعيل التذكير</button><p id="reminderStatus" class="muted"></p></section>
+ <section class="mini-info"><h3>مصدر النص القرآني</h3><p>النص العثماني يُحمّل كما هو من خدمة AlQuran Cloud (إصدار quran-uthmani) المعتمد على نص Tanzil. لا يُعرض النص قبل التحقق من عدد الآيات وترقيمها. يتطلب أول تحميل اتصالاً بالإنترنت؛ وبعده يُحفظ محلياً.</p><a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil Project ↗</a></section>
+ <button id="installBtn" class="primary wide hidden">تثبيت التطبيق</button>
+ <button id="resetBtn" class="danger wide">مسح بيانات القراءة من هذا الجهاز</button>
+</section>
+</main>
+<nav class="bottom-nav"><button data-view="homeView" class="active"><span>⌂</span>الرئيسية</button><button data-view="readerView"><span>۞</span>القراءة</button><button data-view="statsView"><span>▦</span>إنجازاتي</button><button data-view="settingsView"><span>⚙</span>الإعدادات</button></nav>
+<div id="modal" class="modal hidden"><div class="modal-card"><button class="modal-close" id="modalClose">×</button><div id="modalContent"></div></div></div>
+<div id="toast" class="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
